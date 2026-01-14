@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: familieoppskrifter
+    ports:
+      - "3000:3000"
+    volumes:
+      # Persist database and uploads
+      - ./data:/app/data
+      - ./uploads:/app/public/uploads
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=file:/app/data/familieoppskrifter.db
+    restart: unless-stopped

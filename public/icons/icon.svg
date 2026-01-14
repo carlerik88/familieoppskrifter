@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100" fill="#ed9043"/>
+  <g fill="white">
+    <!-- Fork -->
+    <rect x="140" y="120" width="20" height="200" rx="10"/>
+    <rect x="120" y="120" width="10" height="80" rx="5"/>
+    <rect x="150" y="120" width="10" height="80" rx="5"/>
+    <rect x="180" y="120" width="10" height="80" rx="5"/>
+    <!-- Knife -->
+    <path d="M280 120 L320 120 C340 120 360 140 360 180 L360 200 C360 220 340 240 320 240 L310 240 L310 320 L290 320 L290 240 L280 240 C260 240 240 220 240 200 L240 180 C240 140 260 120 280 120Z"/>
+    <!-- Plate -->
+    <ellipse cx="256" cy="400" rx="140" ry="60" fill="none" stroke="white" stroke-width="20"/>
+  </g>
+</svg>

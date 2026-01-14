@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Recipe {
+  id            String       @id @default(uuid())
+  title         String
+  description   String?
+  mealType      String       @default("annet")
+  protein       String       @default("annet")
+  servings      Int?
+  sourceUrl     String?
+  sourceName    String?
+  mainImagePath String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  ingredients   Ingredient[]
+  steps         Step[]
+  ratings       Rating[]
+  images        RecipeImage[]
+}
+
+model Ingredient {
+  id           String  @id @default(uuid())
+  recipeId     String
+  name         String
+  quantity     Float?
+  unit         String?
+  notes        String?
+  originalText String?
+  orderIndex   Int     @default(0)
+
+  recipe       Recipe  @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+}
+
+model Step {
+  id         String  @id @default(uuid())
+  recipeId   String
+  stepNumber Int
+  text       String
+  imagePath  String?
+
+  recipe     Recipe  @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+}
+
+model Rating {
+  id        String   @id @default(uuid())
+  recipeId  String
+  person    String   // CarlErik, Vilde, Lotte, Tobias
+  value     Int      // 1-5
+  updatedAt DateTime @updatedAt
+
+  recipe    Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@unique([recipeId, person])
+}
+
+model RecipeImage {
+  id         String @id @default(uuid())
+  recipeId   String
+  imagePath  String
+  caption    String?
+  orderIndex Int    @default(0)
+
+  recipe     Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+}
